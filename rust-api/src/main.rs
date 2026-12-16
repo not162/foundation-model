@@ -329,11 +329,11 @@ async fn main() {
         .route("/v1/records/{record_id}", get(get_record))
         .route("/v1/search", post(search))
         .route("/v1/generate", post(generate))
-        .with_state(state.clone())
         .route_layer(middleware::from_fn_with_state(
             state.clone(),
             require_api_key,
-        ));
+        ))
+        .with_state(state.clone());
     let public_health = Router::new()
         .route("/health", get(health))
         .with_state(state.clone());
