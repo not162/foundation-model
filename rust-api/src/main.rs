@@ -89,18 +89,19 @@ async fn require_api_key(
     }
     drop(headers);
     drop(supplied);
-    let now = Instant::now();
-    let Ok(mut window) = state.request_window.lock() else {
-        return StatusCode::SERVICE_UNAVAILABLE.into_response();
-    };
-    if now.duration_since(window.0).as_secs() >= 60 {
-        *window = (now, 0);
+    {
+        let now = Instant::now();
+        let Ok(mut window) = state.request_window.lock() else {
+            return StatusCode::SERVICE_UNAVAILABLE.into_response();
+        };
+        if now.duration_since(window.0).as_secs() >= 60 {
+            *window = (now, 0);
+        }
+        window.1 += 1;
+        if window.1 > 120 {
+            return StatusCode::TOO_MANY_REQUESTS.into_response();
+        }
     }
-    window.1 += 1;
-    if window.1 > 120 {
-        return StatusCode::TOO_MANY_REQUESTS.into_response();
-    }
-    drop(window);
     next.run(request).await
 }
 
