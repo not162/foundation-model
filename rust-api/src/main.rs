@@ -1,7 +1,7 @@
 use axum::{
     body::Bytes,
     extract::{Path, State},
-    http::{header, HeaderMap, HeaderValue, Method, StatusCode},
+    http::{header, Method, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -68,14 +68,14 @@ fn redact(text: &str, state: &AppState) -> String {
 
 async fn require_api_key(
     State(state): State<Arc<AppState>>,
-    headers: HeaderMap,
     request: axum::extract::Request,
     next: Next,
 ) -> Result<Response, StatusCode> {
     let Some(required) = &state.api_key else {
         return Err(StatusCode::SERVICE_UNAVAILABLE);
     };
-    let supplied = headers
+    let supplied = request
+        .headers()
         .get("x-api-key")
         .and_then(|value| value.to_str().ok());
     if supplied != Some(required.as_str()) {
