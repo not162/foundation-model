@@ -3,31 +3,27 @@
     "logical_cpu_count": 4
   },
   "data_inventory": {
-    "english": {
-      "file_count": 0,
-      "total_bytes": 0
+    "general": {
+      "file_count": 2,
+      "total_bytes": 429575
     },
     "indonesia": {
-      "file_count": 0,
-      "total_bytes": 0
-    },
-    "jawa": {
-      "file_count": 0,
-      "total_bytes": 0
-    },
-    "sunda": {
-      "file_count": 0,
-      "total_bytes": 0
+      "file_count": 2,
+      "total_bytes": 437917
     }
   },
   "disk": {
-    "free_bytes": 32131252224,
+    "free_bytes": 31993409536,
     "total_bytes": 255456428032,
-    "used_bytes": 223325175808
+    "used_bytes": 223463018496
   },
   "memory": {
-    "available_bytes": 745721856,
+    "available_bytes": 1264865280,
     "total_bytes": 8215953408
+  },
+  "memory_limits": {
+    "maximum_process_ram_fraction": 0.75,
+    "minimum_free_memory_gib": 2.0
   },
   "optional_runtime": {
     "gpu": {
@@ -43,9 +39,10 @@
     "release": "10",
     "system": "Windows"
   },
-  "profiled_at_utc": "2026-12-16T12:56:32.064244+00:00",
+  "profiled_at_utc": "2026-12-16T13:34:50.665335+00:00",
   "training_resource_gate": {
-    "available_memory_gib": 0.695,
+    "available_memory_gib": 1.178,
+    "maximum_process_ram_fraction": 0.75,
     "minimum_free_memory_gib": 2.0,
     "passed": false
   }

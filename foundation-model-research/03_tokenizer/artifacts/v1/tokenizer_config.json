@@ -1,0 +1,18 @@
+{
+  "bos_token": "<bos>",
+  "context_ids": [
+    "general",
+    "indonesia"
+  ],
+  "eos_token": "<eos>",
+  "model_type": "bpe",
+  "pad_token": "<pad>",
+  "pretokenizer": "byte_level",
+  "pretrained_model": null,
+  "seed": 1729,
+  "source": "locally trained from approved context train splits",
+  "tokenizer_class": "ByteLevelBPE",
+  "tokenizer_version": "two-context-bpe-v1",
+  "unk_token": "<unk>",
+  "vocab_size": 262
+}

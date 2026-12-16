@@ -1,0 +1,575 @@
+{
+  "actual_vocab_size": 262,
+  "context_metrics": {
+    "general": {
+      "test": {
+        "characters": 3278,
+        "compression_ratio_characters_per_token": 0.9837935174069627,
+        "documents": 27,
+        "tokens": 3332,
+        "top_token_frequencies": [
+          {
+            "count": 535,
+            "token_id": 70
+          },
+          {
+            "count": 376,
+            "token_id": 226
+          },
+          {
+            "count": 351,
+            "token_id": 83
+          },
+          {
+            "count": 245,
+            "token_id": 74
+          },
+          {
+            "count": 177,
+            "token_id": 78
+          },
+          {
+            "count": 134,
+            "token_id": 82
+          },
+          {
+            "count": 133,
+            "token_id": 76
+          },
+          {
+            "count": 131,
+            "token_id": 90
+          },
+          {
+            "count": 129,
+            "token_id": 87
+          },
+          {
+            "count": 122,
+            "token_id": 89
+          },
+          {
+            "count": 115,
+            "token_id": 80
+          },
+          {
+            "count": 101,
+            "token_id": 85
+          },
+          {
+            "count": 97,
+            "token_id": 88
+          },
+          {
+            "count": 83,
+            "token_id": 73
+          },
+          {
+            "count": 83,
+            "token_id": 81
+          },
+          {
+            "count": 77,
+            "token_id": 71
+          },
+          {
+            "count": 57,
+            "token_id": 77
+          },
+          {
+            "count": 54,
+            "token_id": 204
+          },
+          {
+            "count": 33,
+            "token_id": 19
+          },
+          {
+            "count": 27,
+            "token_id": 4
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.1984732824427481
+      },
+      "train": {
+        "characters": 65842,
+        "compression_ratio_characters_per_token": 0.983626639576922,
+        "documents": 548,
+        "tokens": 66938,
+        "top_token_frequencies": [
+          {
+            "count": 10895,
+            "token_id": 70
+          },
+          {
+            "count": 7783,
+            "token_id": 226
+          },
+          {
+            "count": 6254,
+            "token_id": 83
+          },
+          {
+            "count": 4271,
+            "token_id": 74
+          },
+          {
+            "count": 3774,
+            "token_id": 78
+          },
+          {
+            "count": 3056,
+            "token_id": 90
+          },
+          {
+            "count": 2728,
+            "token_id": 87
+          },
+          {
+            "count": 2583,
+            "token_id": 89
+          },
+          {
+            "count": 2498,
+            "token_id": 82
+          },
+          {
+            "count": 2361,
+            "token_id": 80
+          },
+          {
+            "count": 2331,
+            "token_id": 76
+          },
+          {
+            "count": 2224,
+            "token_id": 88
+          },
+          {
+            "count": 1898,
+            "token_id": 73
+          },
+          {
+            "count": 1839,
+            "token_id": 81
+          },
+          {
+            "count": 1731,
+            "token_id": 85
+          },
+          {
+            "count": 1329,
+            "token_id": 71
+          },
+          {
+            "count": 1232,
+            "token_id": 77
+          },
+          {
+            "count": 1096,
+            "token_id": 204
+          },
+          {
+            "count": 715,
+            "token_id": 19
+          },
+          {
+            "count": 658,
+            "token_id": 84
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.22137404580152673
+      },
+      "validation": {
+        "characters": 2950,
+        "compression_ratio_characters_per_token": 0.9833333333333333,
+        "documents": 25,
+        "tokens": 3000,
+        "top_token_frequencies": [
+          {
+            "count": 460,
+            "token_id": 70
+          },
+          {
+            "count": 341,
+            "token_id": 226
+          },
+          {
+            "count": 285,
+            "token_id": 83
+          },
+          {
+            "count": 194,
+            "token_id": 74
+          },
+          {
+            "count": 163,
+            "token_id": 90
+          },
+          {
+            "count": 159,
+            "token_id": 78
+          },
+          {
+            "count": 134,
+            "token_id": 80
+          },
+          {
+            "count": 125,
+            "token_id": 89
+          },
+          {
+            "count": 123,
+            "token_id": 87
+          },
+          {
+            "count": 118,
+            "token_id": 82
+          },
+          {
+            "count": 99,
+            "token_id": 88
+          },
+          {
+            "count": 96,
+            "token_id": 76
+          },
+          {
+            "count": 88,
+            "token_id": 85
+          },
+          {
+            "count": 79,
+            "token_id": 73
+          },
+          {
+            "count": 68,
+            "token_id": 81
+          },
+          {
+            "count": 64,
+            "token_id": 71
+          },
+          {
+            "count": 51,
+            "token_id": 77
+          },
+          {
+            "count": 50,
+            "token_id": 204
+          },
+          {
+            "count": 38,
+            "token_id": 84
+          },
+          {
+            "count": 32,
+            "token_id": 19
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.1984732824427481
+      }
+    },
+    "indonesia": {
+      "test": {
+        "characters": 3223,
+        "compression_ratio_characters_per_token": 0.9421221864951769,
+        "documents": 27,
+        "tokens": 3421,
+        "top_token_frequencies": [
+          {
+            "count": 628,
+            "token_id": 70
+          },
+          {
+            "count": 391,
+            "token_id": 226
+          },
+          {
+            "count": 270,
+            "token_id": 83
+          },
+          {
+            "count": 166,
+            "token_id": 78
+          },
+          {
+            "count": 160,
+            "token_id": 74
+          },
+          {
+            "count": 155,
+            "token_id": 89
+          },
+          {
+            "count": 139,
+            "token_id": 80
+          },
+          {
+            "count": 134,
+            "token_id": 90
+          },
+          {
+            "count": 125,
+            "token_id": 82
+          },
+          {
+            "count": 98,
+            "token_id": 88
+          },
+          {
+            "count": 97,
+            "token_id": 85
+          },
+          {
+            "count": 97,
+            "token_id": 73
+          },
+          {
+            "count": 95,
+            "token_id": 87
+          },
+          {
+            "count": 87,
+            "token_id": 76
+          },
+          {
+            "count": 82,
+            "token_id": 81
+          },
+          {
+            "count": 72,
+            "token_id": 164
+          },
+          {
+            "count": 72,
+            "token_id": 228
+          },
+          {
+            "count": 54,
+            "token_id": 204
+          },
+          {
+            "count": 49,
+            "token_id": 77
+          },
+          {
+            "count": 47,
+            "token_id": 71
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.19083969465648856
+      },
+      "train": {
+        "characters": 64085,
+        "compression_ratio_characters_per_token": 0.940918234007253,
+        "documents": 540,
+        "tokens": 68109,
+        "top_token_frequencies": [
+          {
+            "count": 11440,
+            "token_id": 70
+          },
+          {
+            "count": 7776,
+            "token_id": 226
+          },
+          {
+            "count": 5311,
+            "token_id": 83
+          },
+          {
+            "count": 3499,
+            "token_id": 74
+          },
+          {
+            "count": 3379,
+            "token_id": 78
+          },
+          {
+            "count": 2794,
+            "token_id": 80
+          },
+          {
+            "count": 2782,
+            "token_id": 89
+          },
+          {
+            "count": 2677,
+            "token_id": 82
+          },
+          {
+            "count": 2628,
+            "token_id": 90
+          },
+          {
+            "count": 2226,
+            "token_id": 88
+          },
+          {
+            "count": 2215,
+            "token_id": 87
+          },
+          {
+            "count": 1733,
+            "token_id": 76
+          },
+          {
+            "count": 1620,
+            "token_id": 73
+          },
+          {
+            "count": 1552,
+            "token_id": 81
+          },
+          {
+            "count": 1472,
+            "token_id": 164
+          },
+          {
+            "count": 1472,
+            "token_id": 228
+          },
+          {
+            "count": 1464,
+            "token_id": 85
+          },
+          {
+            "count": 1356,
+            "token_id": 71
+          },
+          {
+            "count": 1080,
+            "token_id": 204
+          },
+          {
+            "count": 1024,
+            "token_id": 19
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.21755725190839695
+      },
+      "validation": {
+        "characters": 3813,
+        "compression_ratio_characters_per_token": 0.9393939393939394,
+        "documents": 33,
+        "tokens": 4059,
+        "top_token_frequencies": [
+          {
+            "count": 674,
+            "token_id": 70
+          },
+          {
+            "count": 462,
+            "token_id": 226
+          },
+          {
+            "count": 324,
+            "token_id": 83
+          },
+          {
+            "count": 210,
+            "token_id": 74
+          },
+          {
+            "count": 198,
+            "token_id": 78
+          },
+          {
+            "count": 170,
+            "token_id": 89
+          },
+          {
+            "count": 161,
+            "token_id": 90
+          },
+          {
+            "count": 152,
+            "token_id": 80
+          },
+          {
+            "count": 148,
+            "token_id": 82
+          },
+          {
+            "count": 136,
+            "token_id": 87
+          },
+          {
+            "count": 126,
+            "token_id": 88
+          },
+          {
+            "count": 111,
+            "token_id": 76
+          },
+          {
+            "count": 96,
+            "token_id": 85
+          },
+          {
+            "count": 95,
+            "token_id": 81
+          },
+          {
+            "count": 90,
+            "token_id": 73
+          },
+          {
+            "count": 90,
+            "token_id": 164
+          },
+          {
+            "count": 90,
+            "token_id": 228
+          },
+          {
+            "count": 87,
+            "token_id": 71
+          },
+          {
+            "count": 66,
+            "token_id": 204
+          },
+          {
+            "count": 59,
+            "token_id": 19
+          }
+        ],
+        "unknown_token_rate": 0.0,
+        "unknown_tokens": 0,
+        "vocabulary_coverage": 0.1946564885496183
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-16T13:39:38.080802+00:00",
+  "pretrained_tokenizer_loaded": false,
+  "random_seed": 1729,
+  "reload_and_round_trip": {
+    "passed": true
+  },
+  "special_tokens": [
+    "<unk>",
+    "<bos>",
+    "<eos>",
+    "<pad>",
+    "<|context_general|>",
+    "<|context_indonesia|>"
+  ],
+  "target_vocab_size": 262,
+  "training_files": [
+    "general/train.jsonl",
+    "indonesia/train.jsonl"
+  ],
+  "training_source": "approved train text only"
+}

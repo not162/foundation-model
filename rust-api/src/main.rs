@@ -11,7 +11,12 @@ use regex::Regex;
 use reqwest::Client;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{env, net::SocketAddr, sync::Arc};
+use std::{
+    env,
+    net::SocketAddr,
+    sync::{Arc, Mutex},
+    time::Instant,
+};
 use tower_http::{cors::CorsLayer, limit::RequestBodyLimitLayer, trace::TraceLayer};
 
 #[derive(Clone)]
@@ -22,6 +27,7 @@ struct AppState {
     checkpoint_sha256: Option<String>,
     checkpoint_approved: bool,
     api_key: Option<String>,
+    request_window: Arc<Mutex<(Instant, usize)>>,
     pii_email: Arc<Regex>,
     pii_phone: Arc<Regex>,
     pii_secret: Arc<Regex>,
@@ -66,14 +72,27 @@ async fn require_api_key(
     request: axum::extract::Request,
     next: Next,
 ) -> Result<Response, StatusCode> {
-    if let Some(required) = &state.api_key {
-        let supplied = headers
-            .get("x-api-key")
-            .and_then(|value| value.to_str().ok());
-        if supplied != Some(required.as_str()) {
-            return Err(StatusCode::UNAUTHORIZED);
-        }
+    let Some(required) = &state.api_key else {
+        return Err(StatusCode::SERVICE_UNAVAILABLE);
+    };
+    let supplied = headers
+        .get("x-api-key")
+        .and_then(|value| value.to_str().ok());
+    if supplied != Some(required.as_str()) {
+        return Err(StatusCode::UNAUTHORIZED);
     }
+    let now = Instant::now();
+    let Ok(mut window) = state.request_window.lock() else {
+        return Err(StatusCode::SERVICE_UNAVAILABLE);
+    };
+    if now.duration_since(window.0).as_secs() >= 60 {
+        *window = (now, 0);
+    }
+    window.1 += 1;
+    if window.1 > 120 {
+        return Err(StatusCode::TOO_MANY_REQUESTS);
+    }
+    drop(window);
     Ok(next.run(request).await)
 }
 
@@ -229,6 +248,36 @@ async fn search(State(state): State<Arc<AppState>>, body: Bytes) -> Response {
     .await
 }
 
+async fn generate(State(state): State<Arc<AppState>>, body: Bytes) -> Response {
+    let value: Value = match serde_json::from_slice(&body) {
+        Ok(value) => value,
+        Err(_) => {
+            return (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                Json(json!({"error": "invalid_json"})),
+            )
+                .into_response();
+        }
+    };
+    let mut value = value;
+    if let Some(prompt) = value.get("prompt").and_then(Value::as_str) {
+        value["prompt"] = Value::String(redact(prompt, &state));
+    } else {
+        return (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({"error": "prompt_required"})),
+        )
+            .into_response();
+    }
+    proxy(
+        &state,
+        reqwest::Method::POST,
+        "/v1/generate",
+        Some(Bytes::from(serde_json::to_vec(&value).unwrap_or_default())),
+    )
+    .await
+}
+
 async fn get_record(State(state): State<Arc<AppState>>, Path(record_id): Path<String>) -> Response {
     proxy(
         &state,
@@ -264,6 +313,7 @@ async fn main() {
             .map(|value| value.eq_ignore_ascii_case("true"))
             .unwrap_or(false),
         api_key: env::var("RUST_API_KEY").ok(),
+        request_window: Arc::new(Mutex::new((Instant::now(), 0))),
         pii_email: Arc::new(regex_pattern(
             r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
         )),
@@ -278,6 +328,7 @@ async fn main() {
         .route("/v1/records", post(records))
         .route("/v1/records/{record_id}", get(get_record))
         .route("/v1/search", post(search))
+        .route("/v1/generate", post(generate))
         .route_layer(middleware::from_fn_with_state(
             state.clone(),
             require_api_key,
@@ -331,6 +382,7 @@ mod tests {
             checkpoint_sha256: None,
             checkpoint_approved: false,
             api_key: None,
+            request_window: Arc::new(Mutex::new((Instant::now(), 0))),
             pii_email: Arc::new(regex_pattern(
                 r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
             )),

@@ -1,0 +1,71 @@
+{
+  "allowed_context_ids": [
+    "general",
+    "indonesia"
+  ],
+  "contexts": {
+    "general": {
+      "approved_documents": 600,
+      "datasets_approved": 1,
+      "datasets_seen": 1,
+      "duplicate_documents": 0,
+      "privacy_redactions": 0,
+      "raw_documents": 600,
+      "rejected_documents": 0,
+      "splits": {
+        "test": 27,
+        "train": 548,
+        "validation": 25
+      }
+    },
+    "indonesia": {
+      "approved_documents": 600,
+      "datasets_approved": 1,
+      "datasets_seen": 1,
+      "duplicate_documents": 0,
+      "privacy_redactions": 0,
+      "raw_documents": 600,
+      "rejected_documents": 0,
+      "splits": {
+        "test": 27,
+        "train": 540,
+        "validation": 33
+      }
+    }
+  },
+  "dataset_audit": [
+    {
+      "context_id": "general",
+      "dataset_id": "general-synthetic-v1",
+      "decision": "APPROVED",
+      "document_count": 600,
+      "reasons": [],
+      "sha256": "23aa8c863325fa18f7361dcd3db713172b601a1a3585b00d3887b644098bcc4f"
+    },
+    {
+      "context_id": "indonesia",
+      "dataset_id": "indonesia-synthetic-v1",
+      "decision": "APPROVED",
+      "document_count": 600,
+      "reasons": [],
+      "sha256": "9dac1424d63cb0a478bf248033c39734cafb68d050517d1167de840c720e400f"
+    }
+  ],
+  "deduplication_scope": "global_across_both_contexts",
+  "generated_at_utc": "2026-12-16T13:34:39.972475+00:00",
+  "language_policy": {
+    "general": [
+      "id"
+    ],
+    "indonesia": [
+      "id"
+    ]
+  },
+  "private_document_contents_in_report": false,
+  "seed": 1729,
+  "split_percentages": {
+    "test": 5,
+    "train": 90,
+    "validation": 5
+  }
+}

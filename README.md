@@ -11,12 +11,22 @@ Docker Compose, GitHub Actions CI, and Vercel configuration.
 - 765 hidden and embedding dimensions
 - 15 attention heads
 - 51 dimensions per head
-- 128-vocabulary byte fallback
-- 64-dimensional SwiGLU bottleneck
+- exactly two contexts: `general` and `indonesia`
+- Indonesian-only approved language policy for both contexts
+- 262-token locally trained byte-level BPE, including two context markers
+- 24-dimensional SwiGLU bottleneck
 - RoPE
 - RMSNorm
-- 2,587,995 trainable parameters
+- 2,598,705 trainable parameters (within 30% of the 2M target)
 - No pretrained checkpoint dependency
+
+The parameter calculation is in
+[parameter_report.json](foundation-model-research/reports/parameter_report.json).
+Training and tokenizer creation are gated by dataset approval and hardware
+availability. The current workspace has 600 approved synthetic seed records
+per context and a freshly trained 262-token shared tokenizer. Pretraining is
+blocked because available RAM was below the configured 2 GiB safety floor;
+the repository does not contain a trained checkpoint.
 
 ## Rust API gateway
 
@@ -26,8 +36,11 @@ to the Python model API and requires:
 1. `FOUNDATION_CHECKPOINT_APPROVED=true`
 2. `FOUNDATION_CHECKPOINT_SHA256` matching the checkpoint file
 3. `FOUNDATION_CHECKPOINT` naming the local checkpoint
+4. `RUST_API_KEY` for protected endpoints
 
-Optional `RUST_API_KEY` enables `x-api-key` authentication.
+Protected endpoints require `x-api-key`; the gateway also enforces request
+body and per-minute limits. The Python backend verifies the checkpoint and its
+paired tokenizer hash/version/config before loading either artifact.
 
 No inference checkpoint is published in this repository. The API must remain
 deployed in degraded mode until an explicitly approved local checkpoint exists.
@@ -58,13 +71,35 @@ Endpoints:
 - `POST /v1/records`
 - `GET /v1/records/{record_id}`
 - `POST /v1/search`
+- `POST /v1/generate`
+
+Inference requests select `context_id` as either `general` or `indonesia`.
 
 ## Data governance
 
 The local `data.csv` source is not copied into this public repository. Public
 availability is not permission to train. The mandatory approval metadata
 includes source, exact license, license URL, consent, approval status,
-approved-by identity, approval timestamp, and permitted usage.
+approved-by identity, approval timestamp, permitted usage, and context ID.
+Unapproved CSV staging writes only a hash/count report, never CSV row text.
+
+## Two-context pipeline
+
+From `foundation-model-research`:
+
+```powershell
+python -m scripts.context_data_builder
+python -m scripts.process_two_contexts
+python -m scripts.train_tokenizer --input-dir data/processed/two-context-v1 --output-dir 03_tokenizer/artifacts/v1
+python -m scripts.pretrain --check-only
+```
+
+The available synthetic seed data is not a substitute for reviewed human
+corpora or evidence of model quality. Pretraining must pass the configured
+runtime memory gate. SFT, DPO, RL, and deployment remain gated until their
+approved data and verified checkpoint prerequisites exist. Read
+[the research protocol](foundation-model-research/00_governance/research_protocol.md)
+before running experiments.
 
 ## Optional MCP search acquisition
 

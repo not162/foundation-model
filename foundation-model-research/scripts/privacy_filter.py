@@ -30,7 +30,7 @@ def redact_sensitive_text(text: str) -> tuple[str, list[str]]:
 
 def safe_log_message(text: str) -> str:
     redacted = re.sub(
-        r"[A-Za-z]:\\[^\\r\\n\\t ]+|/[^\\r\\n\\t ]+",
+        r"(?:[A-Za-z]:\\|\\\\)[^\r\n\t ]+|/(?:[^\r\n\t ]+)",
         "[REDACTED_PATH]",
         text,
     )

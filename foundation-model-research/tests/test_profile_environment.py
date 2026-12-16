@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.profile_environment import (
-    LANGUAGES,
+    CONTEXT_IDS,
     build_profile,
     data_inventory,
     memory_info,
@@ -14,11 +14,11 @@ from scripts.profile_environment import (
 
 
 class EnvironmentProfileTests(unittest.TestCase):
-    def test_inventory_reports_missing_language_directories_as_empty(self):
+    def test_inventory_reports_missing_context_directories_as_empty(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             inventory = data_inventory(Path(temporary_directory))
 
-        self.assertEqual(set(inventory), set(LANGUAGES))
+        self.assertEqual(set(inventory), set(CONTEXT_IDS))
         self.assertTrue(
             all(
                 item == {"file_count": 0, "total_bytes": 0}
@@ -28,14 +28,14 @@ class EnvironmentProfileTests(unittest.TestCase):
 
     def test_inventory_counts_files_and_bytes(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
-            language_root = Path(temporary_directory) / "raw" / "english"
-            language_root.mkdir(parents=True)
-            (language_root / "one.txt").write_text("hello", encoding="utf-8")
-            (language_root / "two.txt").write_text("world!", encoding="utf-8")
+            context_root = Path(temporary_directory) / "raw" / "general"
+            context_root.mkdir(parents=True)
+            (context_root / "one.txt").write_text("hello", encoding="utf-8")
+            (context_root / "two.txt").write_text("world!", encoding="utf-8")
 
             inventory = data_inventory(Path(temporary_directory))
 
-        self.assertEqual(inventory["english"], {"file_count": 2, "total_bytes": 11})
+        self.assertEqual(inventory["general"], {"file_count": 2, "total_bytes": 11})
 
     def test_memory_info_returns_positive_available_memory(self):
         memory = memory_info()

@@ -9,6 +9,10 @@ review status.
 python -m scripts.generate_synthetic --output-dir datasets\synthetic\v1 --seed 1729 --count 100
 ```
 
-Generated samples are controlled, deterministic templates. They are not
-claims of factual validation or language expertise and must pass a downstream
-human/computer validity review before any training use.
+The two-context builder creates 600 deterministic Indonesian seed records for
+each configured context and records project-generated provenance in the
+dataset manifest. Its CC0 approval permits controlled pipeline and training
+experiments, but these templates are not reviewed human corpora and do not
+establish factual accuracy, language expertise, or model quality. Any quality
+claim requires separate human/computer validation. Do not mix these records
+with human-source data or use them to bypass CSV licensing and consent gates.

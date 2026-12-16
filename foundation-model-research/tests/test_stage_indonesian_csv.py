@@ -45,16 +45,9 @@ class IndonesianCsvStagingTests(unittest.TestCase):
             report = stage_csv(input_path, output)
 
             self.assertFalse(report["training_admitted"])
-            self.assertEqual(report["staged_documents"], 1)
-            record = json.loads(
-                (
-                    output / "indonesia_pending_review.jsonl"
-                ).read_text(encoding="utf-8").splitlines()[0]
-            )
-            self.assertEqual(record["language"], "indonesia")
-            self.assertEqual(record["license_review_status"], "pending")
-            self.assertIsNone(record["quality_score"])
-            self.assertIsNone(record["collection_date"])
+            self.assertEqual(report["rows_with_text"], 1)
+            self.assertFalse(report["raw_rows_copied"])
+            self.assertFalse((output / "indonesia_pending_review.jsonl").exists())
 
     def test_existing_output_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

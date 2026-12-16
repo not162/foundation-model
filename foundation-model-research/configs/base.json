@@ -1,12 +1,23 @@
 {
   "seed": 1729,
+  "contexts": {
+    "allowed_ids": ["general", "indonesia"],
+    "general": {
+      "context_id": "general",
+      "allowed_languages": ["id"]
+    },
+    "indonesia": {
+      "context_id": "indonesia",
+      "allowed_languages": ["id"]
+    }
+  },
   "model": {
     "architecture": "decoder_only_transformer",
     "layers": 1,
     "hidden_size": 765,
     "attention_heads": 15,
     "head_dim": 51,
-    "vocabulary_size": 128,
+    "vocabulary_size": 262,
     "context_length": 256,
     "position_encoding": "rope",
     "normalization": "rmsnorm",
@@ -14,6 +25,7 @@
     "layers_target": 1,
     "embedding_dimension": 765,
     "target_parameter_count": 2000000,
+    "intermediate_size": 24,
     "initialization": "random"
   },
   "training": {
@@ -33,10 +45,10 @@
     "minimum_free_memory_gib": 2.0,
     "maximum_ram_fraction": 0.75
   },
-  "languages": [
-    "indonesia",
-    "english",
-    "sunda",
-    "jawa"
-  ]
+  "languages": ["id"],
+  "context_sampling": {
+    "mode": "balanced",
+    "general": 0.5,
+    "indonesia": 0.5
+  }
 }

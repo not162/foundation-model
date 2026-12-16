@@ -1,0 +1,21 @@
+{
+  "suite_id": "cross-context-v1",
+  "status": "synthetic_seed_suite_not_human_validated",
+  "metrics": [
+    "performance_transfer",
+    "catastrophic_forgetting",
+    "context_interference",
+    "generalization_gap",
+    "training_efficiency"
+  ],
+  "evaluation_protocol": {
+    "conditions": [
+      "general_focused",
+      "indonesia_focused",
+      "combined_balanced"
+    ],
+    "compare_same_shared_architecture": true,
+    "preserve_separate_checkpoints": true
+  },
+  "results": null
+}

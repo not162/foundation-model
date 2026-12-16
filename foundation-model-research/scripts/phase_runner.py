@@ -10,6 +10,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import torch
+
+from .checkpoint_utils import verify_checkpoint
+from .context_policy import ALLOWED_CONTEXT_IDS
+
 
 PHASES = (
     "00_governance",
@@ -30,15 +35,138 @@ PHASES = (
 
 
 def phase_report(project_root: Path) -> dict:
-    phases: dict[str, dict] = {}
-    for phase in PHASES:
-        path = project_root / phase
-        phases[phase] = {
-            "directory_exists": path.is_dir(),
-            "status": "implemented" if path.is_dir() and any(path.iterdir()) else "not_started",
+    research_root = project_root / "foundation-model-research"
+    if not research_root.is_dir():
+        research_root = project_root
+    scripts = research_root / "scripts"
+    processed = research_root / "data" / "processed" / "two-context-v1"
+    checkpoint_dir = research_root / "checkpoints"
+    trained_checkpoint = False
+    if checkpoint_dir.is_dir():
+        for checkpoint_path in checkpoint_dir.rglob("pretraining-final.pt"):
+            try:
+                verify_checkpoint(checkpoint_path)
+                state = torch.load(
+                    checkpoint_path, map_location="cpu", weights_only=True
+                )
+            except (FileNotFoundError, RuntimeError, ValueError):
+                continue
+            if (
+                int(state.get("step", 0)) > 0
+                and state.get("pretrained_model_used") is False
+                and state.get("initialization") == "random"
+            ):
+                trained_checkpoint = True
+                break
+    human_data_present = any(
+        path.is_file()
+        for context_id in ALLOWED_CONTEXT_IDS
+        for path in (research_root / "01_human_data" / context_id).rglob("*.jsonl")
+    )
+    tokenizer_present = (
+        research_root / "03_tokenizer" / "artifacts" / "v1" / "tokenizer.json"
+    ).is_file()
+    synthetic_data_present = all(
+        (
+            research_root
+            / "datasets"
+            / context_id
+            / f"{context_id}-synthetic-v1"
+            / "manifest.json"
+        ).is_file()
+        for context_id in ALLOWED_CONTEXT_IDS
+    )
+    processed_present = (processed / "dataset_audit.json").is_file()
+    benchmark_results = any(
+        path.name.endswith("_results.json")
+        for path in (research_root / "benchmarks").rglob("*")
+        if path.is_file()
+    ) if (research_root / "benchmarks").is_dir() else False
+    checks = {
+        "00_governance": (
+            (research_root / "configs" / "research.yaml").is_file()
+            and (research_root / "00_governance" / "research_protocol.md").is_file(),
+            "implemented",
+            "central two-context policy and protocol",
+        ),
+        "01_human_data": (
+            human_data_present,
+            "ready_for_review" if human_data_present else "blocked_no_approved_human_data",
+            "human examples require explicit approval and consent",
+        ),
+        "02_data_processing": (
+            (scripts / "process_two_contexts.py").is_file(),
+            "executed" if processed_present else "implemented_not_executed",
+            "approval-gated separate context processing",
+        ),
+        "03_tokenizer": (
+            (scripts / "train_tokenizer.py").is_file(),
+            "executed" if tokenizer_present else "implemented_not_executed",
+            "shared BPE tokenizer trained only from approved train splits",
+        ),
+        "04_pretraining": (
+            (scripts / "pretrain.py").is_file(),
+            "checkpoint_available" if trained_checkpoint else "blocked_no_trained_checkpoint",
+            "CPU/RAM and dataset provenance gates apply",
+        ),
+        "05_midtraining": (
+            False,
+            "blocked_no_in_project_pretraining_checkpoint",
+            "continuation training requires a locally trained, provenance-verified base checkpoint",
+        ),
+        "06_synthetic_data": (
+            (scripts / "context_data_builder.py").is_file(),
+            "executed" if synthetic_data_present else "implemented_not_executed",
+            "project-generated synthetic seeds are not human-quality evidence",
+        ),
+        "07_alignment": (
+            (scripts / "alignment_gate.py").is_file(),
+            "blocked_insufficient_approved_records",
+            "demonstrations and preference/reward data are not inferred",
+        ),
+        "08_sft": (
+            False,
+            "blocked_no_approved_demonstrations",
+            "SFT training remains gated",
+        ),
+        "09_preference_optimization": (
+            False,
+            "blocked_insufficient_approved_preferences",
+            "DPO requires reviewed preference pairs",
+        ),
+        "10_reinforcement_learning": (
+            False,
+            "blocked_insufficient_approved_reward_data",
+            "RL is not statistically justified without reviewed data",
+        ),
+        "11_safety": (
+            (scripts / "safety_benchmark.py").is_file(),
+            "catalog_only_no_checkpoint_evaluation",
+            "safety behavior requires an actual checkpoint evaluation",
+        ),
+        "12_benchmark": (
+            (research_root / "benchmarks" / "general" / "suite.json").is_file()
+            and (research_root / "benchmarks" / "indonesia" / "suite.json").is_file(),
+            "results_available" if benchmark_results else "suite_defined_no_results",
+            "synthetic seed cases are not measured model results",
+        ),
+        "13_deployment": (
+            (project_root / "rust-api" / "src" / "main.rs").is_file(),
+            "blocked_no_approved_checkpoint",
+            "requires trained, provenance-verified, explicitly promoted checkpoint",
+        ),
+    }
+    phases = {
+        phase: {
+            "directory_exists": (research_root / phase).is_dir(),
+            "status": details[1],
+            "evidence": details[2],
         }
+        for phase, details in checks.items()
+    }
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "phase_order": list(PHASES),
         "phases": phases,
     }
 

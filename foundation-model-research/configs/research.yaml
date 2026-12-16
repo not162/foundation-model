@@ -1,0 +1,177 @@
+project:
+  name: foundation-model-two-context
+  seed: 1729
+  modality: text_only
+  initialization: random
+  pretrained_weights: false
+  external_inference_apis: false
+
+contexts:
+  allowed_ids:
+    - general
+    - indonesia
+  general:
+    context_id: general
+    description: General knowledge expressed in the approved language policy.
+    allowed_languages:
+      - id
+    domains:
+      - general_knowledge
+      - mathematics
+      - logic
+      - science
+      - technology
+      - history
+      - geography
+      - economics
+      - textual_reasoning
+  indonesia:
+    context_id: indonesia
+    description: Indonesian language specialization.
+    allowed_languages:
+      - id
+    domains:
+      - grammar
+      - syntax
+      - morphology
+      - semantics
+      - pragmatics
+      - vocabulary
+      - idioms
+      - conversation
+      - formal_writing
+      - informal_writing
+      - contextual_understanding
+
+data:
+  raw_root: data/raw
+  processed_root: data/processed/two-context-v1
+  canonical_dataset_root: datasets
+  approval_default: DENIED
+  required_document_fields:
+    - document_id
+    - context_id
+    - language
+    - source
+    - license
+    - approval_status
+    - consent_status
+    - domain
+    - quality_score
+    - collection_date
+    - processing_status
+    - text
+  required_dataset_fields:
+    - dataset_id
+    - filename
+    - source
+    - license
+    - license_url
+    - consent_status
+    - approval_status
+    - approved_by
+    - approval_timestamp
+    - permitted_usage
+    - context_id
+  training_usage: model_training
+  pii_filter_enabled: true
+  near_duplicate_threshold: null
+
+tokenizer:
+  algorithm: byte_level_bpe
+  vocab_size: 262
+  seed: 1729
+  train_on_training_split_only: true
+
+model:
+  architecture: decoder_only_transformer
+  initialization: random
+  pretrained_weights: false
+  vocab_size: 262
+  context_length: 256
+  layers: 1
+  hidden_size: 765
+  embedding_dimension: 765
+  attention_heads: 15
+  head_dimension: 51
+  intermediate_size: 24
+  tie_embeddings: true
+  position_encoding: rope
+  normalization: rmsnorm
+  activation: swiglu
+  target_parameters: 2000000
+  parameter_tolerance_fraction: 0.30
+
+training:
+  precision: fp32
+  optimizer: adamw
+  physical_batch_size: 1
+  gradient_accumulation: 16
+  dataloader_workers: 0
+  cpu_threads: 2
+  pytorch_intraop_threads: 2
+  pytorch_interop_threads: 1
+  learning_rate: 0.0003
+  weight_decay: 0.1
+  max_grad_norm: 1.0
+  scheduler: linear_warmup_cosine_decay
+  context_sampling:
+    mode: balanced
+    general_weight: 0.5
+    indonesia_weight: 0.5
+    candidate_modes:
+      - general_focused
+      - indonesia_focused
+      - combined_balanced
+      - combined_general_heavy
+      - combined_indonesia_heavy
+  minimum_free_memory_gib: 2.0
+  maximum_ram_fraction: 0.75
+
+experiments:
+  general_focused:
+    general: 1.0
+    indonesia: 0.0
+  indonesia_focused:
+    general: 0.0
+    indonesia: 1.0
+  combined_balanced:
+    general: 0.5
+    indonesia: 0.5
+  combined_general_heavy:
+    general: 0.75
+    indonesia: 0.25
+  combined_indonesia_heavy:
+    general: 0.25
+    indonesia: 0.75
+
+deployment:
+  shared_model_only: true
+  require_verified_checkpoint: true
+  require_deployment_approval: true
+  maximum_input_tokens: 256
+  maximum_generation_tokens: 128
+  request_body_limit_bytes: 262144
+
+benchmarks:
+  general:
+    - validation_loss
+    - perplexity
+    - knowledge_accuracy
+    - mathematics_accuracy
+    - logic_accuracy
+    - generalization_gap
+  indonesia:
+    - validation_loss
+    - perplexity
+    - grammar_accuracy
+    - vocabulary_accuracy
+    - reading_comprehension
+    - coherence
+    - instruction_following
+  cross_context:
+    - transfer
+    - catastrophic_forgetting
+    - context_interference
+    - generalization_gap
+    - training_efficiency

@@ -1,67 +1,97 @@
 {
-  "generated_at": "2026-12-16T13:10:52.106747+00:00",
+  "generated_at": "2026-12-16T13:39:57.259413+00:00",
+  "phase_order": [
+    "00_governance",
+    "01_human_data",
+    "02_data_processing",
+    "03_tokenizer",
+    "04_pretraining",
+    "05_midtraining",
+    "06_synthetic_data",
+    "07_alignment",
+    "08_sft",
+    "09_preference_optimization",
+    "10_reinforcement_learning",
+    "11_safety",
+    "12_benchmark",
+    "13_deployment"
+  ],
   "phases": {
     "00_governance": {
       "directory_exists": true,
+      "evidence": "central two-context policy and protocol",
       "status": "implemented"
     },
     "01_human_data": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "human examples require explicit approval and consent",
+      "status": "blocked_no_approved_human_data"
     },
     "02_data_processing": {
       "directory_exists": true,
-      "status": "not_started"
+      "evidence": "approval-gated separate context processing",
+      "status": "executed"
     },
     "03_tokenizer": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "shared BPE tokenizer trained only from approved train splits",
+      "status": "executed"
     },
     "04_pretraining": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "CPU/RAM and dataset provenance gates apply",
+      "status": "blocked_no_trained_checkpoint"
     },
     "05_midtraining": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "continuation training requires a locally trained, provenance-verified base checkpoint",
+      "status": "blocked_no_in_project_pretraining_checkpoint"
     },
     "06_synthetic_data": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "project-generated synthetic seeds are not human-quality evidence",
+      "status": "executed"
     },
     "07_alignment": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "demonstrations and preference/reward data are not inferred",
+      "status": "blocked_insufficient_approved_records"
     },
     "08_sft": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "SFT training remains gated",
+      "status": "blocked_no_approved_demonstrations"
     },
     "09_preference_optimization": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "DPO requires reviewed preference pairs",
+      "status": "blocked_insufficient_approved_preferences"
     },
     "10_reinforcement_learning": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "RL is not statistically justified without reviewed data",
+      "status": "blocked_insufficient_approved_reward_data"
     },
     "11_safety": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "safety behavior requires an actual checkpoint evaluation",
+      "status": "catalog_only_no_checkpoint_evaluation"
     },
     "12_benchmark": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "synthetic seed cases are not measured model results",
+      "status": "suite_defined_no_results"
     },
     "13_deployment": {
       "directory_exists": true,
-      "status": "implemented"
+      "evidence": "requires trained, provenance-verified, explicitly promoted checkpoint",
+      "status": "blocked_no_approved_checkpoint"
     }
   },
   "tests": {
     "exit_code": 0,
     "passed": true,
-    "stderr": "al_parameter_count_is_reported) ... ok\ntest_prompt_masked_loss_can_ignore_all_prompt_tokens (test_model_math.ModelMathTests.test_prompt_masked_loss_can_ignore_all_prompt_tokens) ... ok\ntest_cpu_thread_configuration_is_resource_bounded (test_pretrain_gate.PretrainingGateTests.test_cpu_thread_configuration_is_resource_bounded) ... ok\ntest_startup_gate_reports_missing_data_and_tokenizer (test_pretrain_gate.PretrainingGateTests.test_startup_gate_reports_missing_data_and_tokenizer) ... ok\ntest_clean_text_normalizes_html_controls_and_whitespace (test_process_corpus.CorpusProcessingTests.test_clean_text_normalizes_html_controls_and_whitespace) ... ok\ntest_existing_output_is_never_overwritten (test_process_corpus.CorpusProcessingTests.test_existing_output_is_never_overwritten) ... ok\ntest_language_directory_must_match_document_metadata (test_process_corpus.CorpusProcessingTests.test_language_directory_must_match_document_metadata) ... ok\ntest_license_must_be_human_approved (test_process_corpus.CorpusProcessingTests.test_license_must_be_human_approved) ... ok\ntest_processing_splits_documents_and_removes_exact_duplicates (test_process_corpus.CorpusProcessingTests.test_processing_splits_documents_and_removes_exact_duplicates) ... ok\ntest_rejected_record_is_reported_without_becoming_training_data (test_process_corpus.CorpusProcessingTests.test_rejected_record_is_reported_without_becoming_training_data) ... ok\ntest_split_is_deterministic_for_document_id_and_seed (test_process_corpus.CorpusProcessingTests.test_split_is_deterministic_for_document_id_and_seed) ... ok\ntest_inventory_counts_files_and_bytes (test_profile_environment.EnvironmentProfileTests.test_inventory_counts_files_and_bytes) ... ok\ntest_inventory_reports_missing_language_directories_as_empty (test_profile_environment.EnvironmentProfileTests.test_inventory_reports_missing_language_directories_as_empty) ... ok\ntest_memory_info_returns_positive_available_memory (test_profile_environment.EnvironmentProfileTests.test_memory_info_returns_positive_available_memory) ... ok\ntest_profile_marks_memory_gate_from_available_bytes (test_profile_environment.EnvironmentProfileTests.test_profile_marks_memory_gate_from_available_bytes) ... ok\ntest_api_model_consistency (test_required_acceptance.RequiredAcceptanceTests.test_api_model_consistency) ... ok\ntest_consent_validation (test_required_acceptance.RequiredAcceptanceTests.test_consent_validation) ... ok\ntest_data_provenance (test_required_acceptance.RequiredAcceptanceTests.test_data_provenance) ... ok\ntest_gradient_stability (test_required_acceptance.RequiredAcceptanceTests.test_gradient_stability) ... ok\ntest_inference_validation (test_required_acceptance.RequiredAcceptanceTests.test_inference_validation) ... ok\ntest_memory_constraints (test_required_acceptance.RequiredAcceptanceTests.test_memory_constraints) ... ok\ntest_pretrained_loading_disabled (test_required_acceptance.RequiredAcceptanceTests.test_pretrained_loading_disabled) ... ok\ntest_compose_document_preserves_available_linguistic_fields (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_compose_document_preserves_available_linguistic_fields) ... ok\ntest_csv_is_staged_as_pending_and_not_training_admitted (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_csv_is_staged_as_pending_and_not_training_admitted) ... ok\ntest_existing_output_is_not_overwritten (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_existing_output_is_not_overwritten) ... ok\ntest_existing_output_is_not_overwritten (test_train_tokenizer.IndependentTokenizerTests.test_existing_output_is_not_overwritten) ... ok\ntest_missing_training_split_is_rejected (test_train_tokenizer.IndependentTokenizerTests.test_missing_training_split_is_rejected) ... ok\ntest_trains_exports_and_reloads_from_small_corpus (test_train_tokenizer.IndependentTokenizerTests.test_trains_exports_and_reloads_from_small_corpus) ... ok\n\n----------------------------------------------------------------------\nRan 57 tests in 2.198s\n\nOK\n",
-    "stdout": ""
+    "stderr": "est_inference_validation) ... ok\ntest_memory_constraints (test_required_acceptance.RequiredAcceptanceTests.test_memory_constraints) ... ok\ntest_pretrained_loading_disabled (test_required_acceptance.RequiredAcceptanceTests.test_pretrained_loading_disabled) ... ok\ntest_compose_document_preserves_available_linguistic_fields (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_compose_document_preserves_available_linguistic_fields) ... ok\ntest_csv_is_staged_as_pending_and_not_training_admitted (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_csv_is_staged_as_pending_and_not_training_admitted) ... ok\ntest_existing_output_is_not_overwritten (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_existing_output_is_not_overwritten) ... ok\ntest_existing_output_is_not_overwritten (test_train_tokenizer.SharedContextTokenizerTests.test_existing_output_is_not_overwritten) ... ok\ntest_missing_training_split_is_rejected (test_train_tokenizer.SharedContextTokenizerTests.test_missing_training_split_is_rejected) ... ok\ntest_trains_shared_tokenizer_from_approved_contexts (test_train_tokenizer.SharedContextTokenizerTests.test_trains_shared_tokenizer_from_approved_contexts) ... ok\ntest_unapproved_record_is_rejected (test_train_tokenizer.SharedContextTokenizerTests.test_unapproved_record_is_rejected) ... ok\ntest_api_model_consistency (test_two_context_specification.TwoContextSpecificationTests.test_api_model_consistency) ... ok\ntest_attention_dimension_compatibility (test_two_context_specification.TwoContextSpecificationTests.test_attention_dimension_compatibility) ... ok\ntest_checkpoint_integrity (test_two_context_specification.TwoContextSpecificationTests.test_checkpoint_integrity) ... ok\ntest_context_assignment (test_two_context_specification.TwoContextSpecificationTests.test_context_assignment) ... ok\ntest_context_sampling (test_two_context_specification.TwoContextSpecificationTests.test_context_sampling) ... ok\ntest_cross_context_benchmark (test_two_context_specification.TwoContextSpecificationTests.test_cross_context_benchmark) ... ok\ntest_csv_license_gate (test_two_context_specification.TwoContextSpecificationTests.test_csv_license_gate) ... ok\ntest_document_uniqueness (test_two_context_specification.TwoContextSpecificationTests.test_document_uniqueness) ... ok\ntest_embedding_dimension_765 (test_two_context_specification.TwoContextSpecificationTests.test_embedding_dimension_765) ... ok\ntest_general_data_pipeline (test_two_context_specification.TwoContextSpecificationTests.test_general_data_pipeline) ... ok\ntest_indonesia_data_pipeline (test_two_context_specification.TwoContextSpecificationTests.test_indonesia_data_pipeline) ... ok\ntest_loss_tracking (test_two_context_specification.TwoContextSpecificationTests.test_loss_tracking) ... ok\ntest_memory_constraints (test_two_context_specification.TwoContextSpecificationTests.test_memory_constraints) ... ok\ntest_parameter_count_2m (test_two_context_specification.TwoContextSpecificationTests.test_parameter_count_2m) ... ok\ntest_pretrained_loading_disabled (test_two_context_specification.TwoContextSpecificationTests.test_pretrained_loading_disabled) ... ok\ntest_privacy_leakage (test_two_context_specification.TwoContextSpecificationTests.test_privacy_leakage) ... ok\ntest_random_initialization (test_two_context_specification.TwoContextSpecificationTests.test_random_initialization) ... ok\ntest_tokenizer_compatibility (test_two_context_specification.TwoContextSpecificationTests.test_tokenizer_compatibility) ... ok\ntest_train_validation_test_leakage (test_two_context_specification.TwoContextSpecificationTests.test_train_validation_test_leakage) ... ok\ntest_two_context_only (test_two_context_specification.TwoContextSpecificationTests.test_two_context_only) ... ok\ntest_unapproved_data_rejection (test_two_context_specification.TwoContextSpecificationTests.test_unapproved_data_rejection) ... ok\n\n----------------------------------------------------------------------\nRan 82 tests in 4.528s\n\nOK\n",
+    "stdout": "PASS test_api_model_consistency\nPASS test_attention_dimension_compatibility\nPASS test_checkpoint_integrity\nPASS test_context_assignment\nPASS test_context_sampling\nPASS test_cross_context_benchmark\nPASS test_csv_license_gate\nPASS test_document_uniqueness\nPASS test_embedding_dimension_765\nPASS test_general_data_pipeline\nPASS test_indonesia_data_pipeline\nPASS test_loss_tracking\nPASS test_memory_constraints\nPASS test_parameter_count_2m\nPASS test_pretrained_loading_disabled\nPASS test_privacy_leakage\nPASS test_random_initialization\nPASS test_tokenizer_compatibility\nPASS test_train_validation_test_leakage\nPASS test_two_context_only\nPASS test_unapproved_data_rejection\n"
   }
 }

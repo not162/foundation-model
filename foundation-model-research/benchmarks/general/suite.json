@@ -1,0 +1,41 @@
+{
+  "suite_id": "general-v1",
+  "context_id": "general",
+  "language": "id",
+  "status": "synthetic_seed_suite_not_human_validated",
+  "metrics": [
+    "validation_loss",
+    "perplexity",
+    "knowledge_accuracy",
+    "mathematics_accuracy",
+    "logic_accuracy",
+    "generalization_gap"
+  ],
+  "cases": [
+    {
+      "case_id": "general-math-001",
+      "domain": "mathematics",
+      "prompt": "Jika 14 ditambah 9, berapakah hasilnya?",
+      "reference_answer": "23"
+    },
+    {
+      "case_id": "general-science-001",
+      "domain": "science",
+      "prompt": "Apa fungsi utama paru-paru?",
+      "reference_answer": "Memungkinkan pertukaran oksigen dan karbon dioksida."
+    },
+    {
+      "case_id": "general-history-001",
+      "domain": "history",
+      "prompt": "Bagaimana mesin cetak memengaruhi penyebaran informasi?",
+      "reference_answer": "Mesin cetak memperluas penyebaran informasi tertulis."
+    },
+    {
+      "case_id": "general-logic-001",
+      "domain": "logic",
+      "prompt": "Semua mamalia bernapas. Paus adalah mamalia. Apa kesimpulan yang mengikuti?",
+      "reference_answer": "Paus bernapas."
+    }
+  ],
+  "results": null
+}

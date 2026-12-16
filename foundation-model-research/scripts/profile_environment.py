@@ -16,8 +16,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .context_policy import load_research_config
 
-LANGUAGES = ("indonesia", "english", "sunda", "jawa")
+CONTEXT_IDS = ("general", "indonesia")
 
 
 def _windows_memory() -> dict[str, int]:
@@ -77,16 +78,20 @@ def memory_info() -> dict[str, int]:
 
 def data_inventory(data_root: Path) -> dict[str, dict[str, int]]:
     inventory: dict[str, dict[str, int]] = {}
-    for language in LANGUAGES:
-        language_root = data_root / "raw" / language
+    for context_id in CONTEXT_IDS:
+        roots = (
+            data_root / "raw" / context_id,
+            data_root.parent / "datasets" / context_id,
+        )
         file_count = 0
         total_bytes = 0
-        if language_root.is_dir():
-            for path in language_root.rglob("*"):
-                if path.is_file():
-                    file_count += 1
-                    total_bytes += path.stat().st_size
-        inventory[language] = {
+        for context_root in roots:
+            if context_root.is_dir():
+                for path in context_root.rglob("*"):
+                    if path.is_file():
+                        file_count += 1
+                        total_bytes += path.stat().st_size
+        inventory[context_id] = {
             "file_count": file_count,
             "total_bytes": total_bytes,
         }
@@ -132,7 +137,9 @@ def build_profile(project_root: Path) -> dict[str, Any]:
     memory = memory_info()
     disk = shutil.disk_usage(project_root)
     available_gib = memory["available_bytes"] / (1024**3)
-    minimum_free_memory_gib = 2.0
+    resource_config = load_research_config()["training"]
+    minimum_free_memory_gib = resource_config["minimum_free_memory_gib"]
+    maximum_ram_fraction = resource_config["maximum_ram_fraction"]
     return {
         "profiled_at_utc": datetime.now(timezone.utc).isoformat(),
         "platform": {
@@ -143,6 +150,10 @@ def build_profile(project_root: Path) -> dict[str, Any]:
         },
         "cpu": {"logical_cpu_count": os.cpu_count()},
         "memory": memory,
+        "memory_limits": {
+            "minimum_free_memory_gib": minimum_free_memory_gib,
+            "maximum_process_ram_fraction": maximum_ram_fraction,
+        },
         "disk": {
             "total_bytes": disk.total,
             "used_bytes": disk.used,
@@ -156,6 +167,7 @@ def build_profile(project_root: Path) -> dict[str, Any]:
         "data_inventory": data_inventory(project_root / "data"),
         "training_resource_gate": {
             "minimum_free_memory_gib": minimum_free_memory_gib,
+            "maximum_process_ram_fraction": maximum_ram_fraction,
             "available_memory_gib": round(available_gib, 3),
             "passed": available_gib >= minimum_free_memory_gib,
         },

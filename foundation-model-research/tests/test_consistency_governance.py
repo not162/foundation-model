@@ -43,7 +43,7 @@ class ConsistencyGovernanceTests(unittest.TestCase):
             for parameter in model.parameters()
         )
 
-        self.assertEqual(tuple(logits.shape), (2, 16, 128))
+        self.assertEqual(tuple(logits.shape), (2, 16, 262))
         self.assertTrue(torch.isfinite(loss))
         self.assertTrue(finite)
 
@@ -97,6 +97,7 @@ class ConsistencyGovernanceTests(unittest.TestCase):
                 "approved_by": "data steward",
                 "approval_timestamp": "2026-01-01T00:00:00Z",
                 "permitted_usage": ["model_training", "evaluation"],
+                "context_id": "indonesia",
             }
         )
         self.assertEqual(approved["decision"], "APPROVED")

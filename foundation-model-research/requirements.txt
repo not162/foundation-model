@@ -3,3 +3,5 @@ uvicorn==0.57.0
 numpy==2.5.5
 torch==2.15.0
 tokenizers==0.23.2
+PyYAML==6.0.2
+psutil==7.1.0

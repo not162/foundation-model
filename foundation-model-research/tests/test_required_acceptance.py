@@ -29,6 +29,7 @@ class RequiredAcceptanceTests(unittest.TestCase):
             "approved_by": "reviewer",
             "approval_timestamp": "2026-01-01T00:00:00Z",
             "permitted_usage": ["model_training"],
+            "context_id": "indonesia",
         }
         self.assertEqual(evaluate_dataset_metadata(metadata)["decision"], "DENIED")
 
@@ -44,6 +45,7 @@ class RequiredAcceptanceTests(unittest.TestCase):
             "approved_by": "",
             "approval_timestamp": "",
             "permitted_usage": [],
+            "context_id": "general",
         }
         result = evaluate_dataset_metadata(metadata)
         self.assertEqual(result["decision"], "DENIED")

@@ -1,0 +1,18 @@
+{
+  "approval_status": "approved",
+  "approval_timestamp": "2026-12-16T13:34:26.585137+00:00",
+  "approved_by": "project-owner",
+  "consent_status": "not_applicable",
+  "context_id": "indonesia",
+  "dataset_id": "indonesia-synthetic-v1",
+  "dataset_type": "synthetic",
+  "document_count": 600,
+  "filename": "documents.jsonl",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "permitted_usage": [
+    "model_training"
+  ],
+  "seed": 1729,
+  "source": "project-generated"
+}

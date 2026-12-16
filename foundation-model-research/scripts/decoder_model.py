@@ -262,16 +262,16 @@ class DecoderOnlyTransformer(nn.Module):
 
 
 class TwoMillionEmbeddingModel(nn.Module):
-    """Approximately 2.6M-parameter random decoder with a 765-dimensional core."""
+    """Random decoder-only model targeted at 2M parameters with a 765-D core."""
 
     def __init__(
         self,
-        vocab_size: int = 128,
+        vocab_size: int = 262,
         context_length: int = 256,
         hidden_size: int = 765,
         attention_heads: int = 15,
         embedding_dimension: int = 765,
-        intermediate_size: int = 64,
+        intermediate_size: int = 24,
         seed: int = 1729,
     ) -> None:
         super().__init__()
@@ -295,7 +295,7 @@ class TwoMillionEmbeddingModel(nn.Module):
         )
         self.embedding_dimension = embedding_dimension
         self.config = {
-            "architecture": "random_decoder_only_gpt2_smaller",
+            "architecture": "decoder_only_transformer",
             "vocab_size": vocab_size,
             "context_length": context_length,
             "layers": 1,
@@ -307,6 +307,7 @@ class TwoMillionEmbeddingModel(nn.Module):
             "tie_embeddings": True,
             "pretrained_model_used": False,
             "initialization": "random",
+            "random_seed": seed,
         }
 
     def forward(

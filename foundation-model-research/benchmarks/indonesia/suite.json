@@ -1,0 +1,42 @@
+{
+  "suite_id": "indonesia-v1",
+  "context_id": "indonesia",
+  "language": "id",
+  "status": "synthetic_seed_suite_not_human_validated",
+  "metrics": [
+    "validation_loss",
+    "perplexity",
+    "grammar_accuracy",
+    "vocabulary_accuracy",
+    "reading_comprehension",
+    "coherence",
+    "instruction_following"
+  ],
+  "cases": [
+    {
+      "case_id": "indonesia-grammar-001",
+      "domain": "grammar",
+      "prompt": "Apa ciri kalimat transitif?",
+      "reference_answer": "Kalimat transitif memiliki verba yang memerlukan objek."
+    },
+    {
+      "case_id": "indonesia-morphology-001",
+      "domain": "morphology",
+      "prompt": "Apa bentuk kata jalan dengan awalan ber-?",
+      "reference_answer": "Berjalan."
+    },
+    {
+      "case_id": "indonesia-vocabulary-001",
+      "domain": "vocabulary",
+      "prompt": "Sebutkan padanan kata cermat.",
+      "reference_answer": "Teliti atau saksama."
+    },
+    {
+      "case_id": "indonesia-formality-001",
+      "domain": "formal_writing",
+      "prompt": "Ubah “Kami bakal kirim berkasnya besok” menjadi ragam formal.",
+      "reference_answer": "Kami akan mengirimkan berkas tersebut besok."
+    }
+  ],
+  "results": null
+}

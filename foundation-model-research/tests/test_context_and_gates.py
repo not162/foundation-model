@@ -11,19 +11,23 @@ class ContextAndGateTests(unittest.TestCase):
     def test_general_context_has_expected_context_and_provenance(self):
         rows = build_context01(600, 1729)
         self.assertEqual(len(rows), 600)
-        self.assertTrue(all(row["context"] == "general" for row in rows))
+        self.assertTrue(all(row["context_id"] == "general" for row in rows))
+        self.assertTrue(all(row["language"] == "id" for row in rows))
         self.assertTrue(all(row["provenance"]["dataset_type"] == "synthetic" for row in rows))
 
     def test_indonesian_context_has_language_and_provenance(self):
         rows = build_context02(600, 1729)
         self.assertEqual(len(rows), 600)
-        self.assertTrue(all(row["context"] == "indonesia" for row in rows))
+        self.assertTrue(all(row["context_id"] == "indonesia" for row in rows))
+        self.assertTrue(all(row["language"] == "id" for row in rows))
         self.assertTrue(all(row["response"] for row in rows))
 
     def test_sft_record_is_maskable_and_approved(self):
         reasons = validate_sft_record({
             "instruction": "Apa itu inflasi?",
             "response": "Inflasi adalah kenaikan harga.",
+            "context_id": "general",
+            "language": "id",
             "approval_status": "approved",
             "consent_status": "granted",
             "permitted_usage": ["model_training"],

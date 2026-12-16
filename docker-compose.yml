@@ -21,8 +21,9 @@ services:
       PORT: "8080"
       PYTHON_API_URL: http://python-api:8000
       FOUNDATION_CHECKPOINT_APPROVED: "false"
+      RUST_API_KEY: ${RUST_API_KEY:-}
     ports:
       - "8080:8080"
     depends_on:
       python-api:
-        condition: service_healthy
+        condition: service_started

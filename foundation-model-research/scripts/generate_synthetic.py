@@ -1,22 +1,21 @@
 #!/usr/bin/env python
-"""Generate deterministic, provenance-bearing synthetic text examples."""
+"""Generate a separate synthetic dataset for one of the two allowed contexts."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import os
-import random
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterable
 
-from .profile_environment import LANGUAGES
+from .context_data_builder import build_context01, build_context02
+from .context_policy import ALLOWED_CONTEXT_IDS, validate_context_id
 
 
-TEMPLATE_VERSION = "v1"
+TEMPLATE_VERSION = "two-context-v1"
 
 
 def math_sample(index: int) -> dict:
@@ -30,102 +29,74 @@ def math_sample(index: int) -> dict:
     }
 
 
-def grammar_sample(index: int) -> dict:
-    templates = (
-        ("indonesia", "Anak itu membaca buku di perpustakaan."),
-        ("english", "The child is reading a book in the library."),
-        ("sunda", "Budak éta maca buku di perpustakaan."),
-        ("jawa", "Bocah iku maca buku ing perpustakaan."),
-    )
-    language, text = templates[index % len(templates)]
-    return {
-        "instruction": "Tulis kembali kalimat dengan bentuk yang benar.",
-        "response": text,
-        "language": language,
-        "validity": "template_review_required",
-    }
-
-
-def qa_sample(index: int) -> dict:
-    questions = (
-        ("Apa fungsi akar pada tumbuhan?", "Akar menyerap air dan mineral serta menopang tumbuhan."),
-        ("What is the purpose of an instruction?", "An instruction tells someone how to perform a task."),
-        ("Apa fungsi jaringan pada komputer?", "Jaringan memungkinkan komputer saling bertukar data."),
-    )
-    question, answer = questions[index % len(questions)]
-    return {
-        "instruction": question,
-        "response": answer,
-        "validity": "human_review_required",
-    }
-
-
-def iter_samples(count: int) -> Iterable[dict]:
-    for index in range(count):
-        kind = index % 3
-        if kind == 0:
-            sample = math_sample(index)
-            sample["task_type"] = "mathematics"
-        elif kind == 1:
-            sample = grammar_sample(index)
-            sample["task_type"] = "grammar"
-        else:
-            sample = qa_sample(index)
-            sample["task_type"] = "general_qa"
-        yield sample
-
-
-def generate_synthetic(output_dir: Path, count: int, seed: int) -> dict:
+def generate_synthetic(
+    output_dir: Path,
+    count: int,
+    seed: int,
+    context_id: str = "general",
+) -> dict:
     if count <= 0:
         raise ValueError("count must be positive")
+    context_id = validate_context_id(context_id)
     output_dir = output_dir.resolve()
     if output_dir.exists():
         raise FileExistsError(
             f"Output directory already exists; refusing to overwrite: {output_dir}"
         )
-    random.seed(seed)
+    rows = (
+        build_context01(count, seed)
+        if context_id == "general"
+        else build_context02(count, seed)
+    )
     output_dir.parent.mkdir(parents=True, exist_ok=True)
-
+    created_at = datetime.now(timezone.utc).isoformat()
+    manifest = {
+        "dataset_id": f"{context_id}-synthetic-{seed}",
+        "filename": "documents.jsonl",
+        "source": "project-generated",
+        "license": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "consent_status": "not_applicable",
+        "approval_status": "approved",
+        "approved_by": "project-owner",
+        "approval_timestamp": created_at,
+        "permitted_usage": ["model_training"],
+        "context_id": context_id,
+        "dataset_type": "synthetic",
+        "template_version": TEMPLATE_VERSION,
+        "seed": seed,
+        "document_count": count,
+    }
     with tempfile.TemporaryDirectory(
         prefix=f".{output_dir.name}-staging-", dir=output_dir.parent
     ) as staging_name:
         staging = Path(staging_name)
-        destination = staging / "synthetic.jsonl"
-        provenance = {
-            "dataset_type": "synthetic",
-            "template_version": TEMPLATE_VERSION,
-            "seed": seed,
-            "source": "deterministic local templates",
-            "pretrained_model_used": False,
-            "human_generated": False,
-        }
-        with destination.open("w", encoding="utf-8", newline="\n") as output:
-            for index, sample in enumerate(iter_samples(count)):
-                row = {
-                    "synthetic_id": f"synthetic-{index:08d}",
-                    "text": f"{sample['instruction']} {sample['response']}",
-                    **sample,
-                    "provenance": {
-                        **provenance,
-                        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-                        "template_index": index,
-                    },
-                }
-                output.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        with (staging / "documents.jsonl").open(
+            "w", encoding="utf-8", newline="\n"
+        ) as destination:
+            for row in rows:
+                destination.write(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                )
+        (staging / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
         report = {
-            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "dataset_id": manifest["dataset_id"],
+            "context_id": context_id,
             "dataset_type": "synthetic",
             "count": count,
             "seed": seed,
-            "template_version": TEMPLATE_VERSION,
             "pretrained_model_used": False,
-            "provenance_file": "synthetic.jsonl",
+            "human_generated": False,
+            "training_eligible": True,
             "validity_notice": (
-                "Samples require their stated validity review before training use."
+                "Synthetic templates are not evidence of human linguistic quality."
             ),
         }
         (staging / "synthetic_report.json").write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n",
+            json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         os.replace(staging, output_dir)
@@ -135,11 +106,14 @@ def generate_synthetic(output_dir: Path, count: int, seed: int) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--context-id", choices=sorted(ALLOWED_CONTEXT_IDS), required=True)
     parser.add_argument("--count", type=int, default=100)
     parser.add_argument("--seed", type=int, default=1729)
     args = parser.parse_args()
     try:
-        report = generate_synthetic(args.output_dir, args.count, args.seed)
+        report = generate_synthetic(
+            args.output_dir, args.count, args.seed, args.context_id
+        )
     except (FileExistsError, ValueError) as error:
         print(f"Synthetic generation failed: {error}", file=sys.stderr)
         return 1
