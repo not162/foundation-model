@@ -1,6 +1,6 @@
 use axum::{
     body::Bytes,
-    extract::{Path, State},
+    extract::{Extension, Path, State},
     http::{header, Method, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -66,11 +66,10 @@ fn redact(text: &str, state: &AppState) -> String {
         .into_owned()
 }
 
-async fn require_api_key(
-    State(state): State<Arc<AppState>>,
-    request: axum::extract::Request,
-    next: Next,
-) -> Response {
+async fn require_api_key(request: axum::extract::Request, next: Next) -> Response {
+    let Some(state) = request.extensions().get::<Arc<AppState>>() else {
+        return StatusCode::SERVICE_UNAVAILABLE.into_response();
+    };
     let Some(required) = &state.api_key else {
         return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
@@ -329,10 +328,8 @@ async fn main() {
         .route("/v1/records/{record_id}", get(get_record))
         .route("/v1/search", post(search))
         .route("/v1/generate", post(generate))
-        .route_layer(middleware::from_fn_with_state(
-            state.clone(),
-            require_api_key,
-        ))
+        .route_layer(middleware::from_fn(require_api_key))
+        .layer(Extension(state.clone()))
         .with_state(state.clone());
     let public_health = Router::new()
         .route("/health", get(health))
