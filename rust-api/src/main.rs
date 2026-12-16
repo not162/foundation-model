@@ -329,10 +329,14 @@ async fn main() {
         .route("/v1/records/{record_id}", get(get_record))
         .route("/v1/search", post(search))
         .route("/v1/generate", post(generate))
+        .with_state(state.clone())
         .route_layer(middleware::from_fn_with_state(
             state.clone(),
             require_api_key,
         ));
+    let public_health = Router::new()
+        .route("/health", get(health))
+        .with_state(state.clone());
 
     let cors = CorsLayer::new()
         .allow_methods([Method::GET, Method::POST])
@@ -343,10 +347,8 @@ async fn main() {
         ])
         .allow_origin(tower_http::cors::Any);
 
-    let app = Router::new()
-        .route("/health", get(health))
+    let app = public_health
         .merge(protected)
-        .with_state(state)
         .layer(RequestBodyLimitLayer::new(256 * 1024))
         .layer(cors)
         .layer(TraceLayer::new_for_http());
