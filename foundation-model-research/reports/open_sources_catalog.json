@@ -1,0 +1,23 @@
+{
+  "catalog_type": "external_source_discovery",
+  "search_method": "web_search",
+  "search_context": "Indonesian and general open educational content",
+  "training_admitted": false,
+  "sources": [
+    {
+      "title": "Media - Wikimedia Indonesia",
+      "url": "https://wikimedia.or.id/media",
+      "claimed_license": "Open/free access and open-licence materials are described on the page",
+      "license_status": "pending_verification",
+      "review_required": "Verify the exact licence and reuse terms for every downloaded document."
+    },
+    {
+      "title": "Buklet dan Modul Sumber Pembelajaran Terbuka yang Memanfaatkan Wikimedia Commons - Diff",
+      "url": "https://diff.wikimedia.org/id/2023/08/08/buklet-dan-modul-sumber-pembelajaran-terbuka-yang-memanfaatkan-wikimedia-commons/",
+      "claimed_license": "CC BY-SA 4.0",
+      "license_status": "candidate",
+      "review_required": "Record a direct licence evidence URL and confirm attribution/share-alike requirements before admission."
+    }
+  ],
+  "restriction": "Discovery results are not approved training data and must not enter corpus, tokenizer, or model training without source-level licence review."
+}
