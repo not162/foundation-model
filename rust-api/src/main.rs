@@ -1,7 +1,7 @@
 use axum::{
     body::Bytes,
     extract::{Extension, Path, State},
-    http::{header, Method, StatusCode},
+    http::{header, HeaderMap, Method, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -68,19 +68,27 @@ fn redact(text: &str, state: &AppState) -> String {
 
 async fn require_api_key(
     Extension(state): Extension<Arc<AppState>>,
+    headers: HeaderMap,
     request: axum::extract::Request,
     next: Next,
 ) -> Response {
-    let Some(required) = &state.api_key else {
-        return StatusCode::SERVICE_UNAVAILABLE.into_response();
-    };
-    let supplied = request
-        .headers()
+    let supplied = headers
         .get("x-api-key")
-        .and_then(|value| value.to_str().ok());
-    if supplied != Some(required.as_str()) {
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_owned);
+    let authorized = state
+        .api_key
+        .as_deref()
+        .zip(supplied.as_deref())
+        .is_some_and(|(required, supplied)| supplied == required);
+    if state.api_key.is_none() {
+        return StatusCode::SERVICE_UNAVAILABLE.into_response();
+    }
+    if !authorized {
         return StatusCode::UNAUTHORIZED.into_response();
     }
+    drop(headers);
+    drop(supplied);
     let now = Instant::now();
     let Ok(mut window) = state.request_window.lock() else {
         return StatusCode::SERVICE_UNAVAILABLE.into_response();
