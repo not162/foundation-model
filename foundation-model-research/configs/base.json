@@ -1,0 +1,42 @@
+{
+  "seed": 1729,
+  "model": {
+    "architecture": "decoder_only_transformer",
+    "layers": 1,
+    "hidden_size": 765,
+    "attention_heads": 15,
+    "head_dim": 51,
+    "vocabulary_size": 128,
+    "context_length": 256,
+    "position_encoding": "rope",
+    "normalization": "rmsnorm",
+    "activation": "swiglu",
+    "layers_target": 1,
+    "embedding_dimension": 765,
+    "target_parameter_count": 2000000,
+    "initialization": "random"
+  },
+  "training": {
+    "precision": "fp32",
+    "physical_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "max_grad_norm": 1.0,
+    "scheduler": "linear_warmup_cosine_decay"
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "pytorch_intraop_threads": 2,
+    "pytorch_interop_threads": 1,
+    "dataloader_workers": 0,
+    "minimum_free_memory_gib": 2.0,
+    "maximum_ram_fraction": 0.75
+  },
+  "languages": [
+    "indonesia",
+    "english",
+    "sunda",
+    "jawa"
+  ]
+}

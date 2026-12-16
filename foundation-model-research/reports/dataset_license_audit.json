@@ -1,0 +1,27 @@
+{
+  "approval_status": "pending",
+  "approval_timestamp": null,
+  "approved": false,
+  "approved_by": null,
+  "consent_status": "missing",
+  "dataset_id": "data-csv-indonesia-pending",
+  "decision": "DENIED",
+  "evaluated_at": "2026-12-16T12:54:38.368575+00:00",
+  "filename": "data.csv",
+  "license": null,
+  "license_url": null,
+  "permitted_usage": [],
+  "reasons": [
+    "approval_status",
+    "approval_timestamp",
+    "approved_by",
+    "consent_status",
+    "license",
+    "license_url",
+    "permitted_usage",
+    "source"
+  ],
+  "sha256": "63de17a42cf1bd0b4f7ca73d954a4928c07598d26f042b0104ffee90ee0ef056",
+  "size_bytes": 21088786,
+  "source": null
+}

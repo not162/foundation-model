@@ -1,0 +1,5 @@
+fastapi==0.168.0
+uvicorn==0.57.0
+numpy==2.5.5
+torch==2.15.0
+tokenizers==0.23.2

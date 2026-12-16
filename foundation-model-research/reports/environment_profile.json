@@ -1,0 +1,52 @@
+{
+  "cpu": {
+    "logical_cpu_count": 4
+  },
+  "data_inventory": {
+    "english": {
+      "file_count": 0,
+      "total_bytes": 0
+    },
+    "indonesia": {
+      "file_count": 0,
+      "total_bytes": 0
+    },
+    "jawa": {
+      "file_count": 0,
+      "total_bytes": 0
+    },
+    "sunda": {
+      "file_count": 0,
+      "total_bytes": 0
+    }
+  },
+  "disk": {
+    "free_bytes": 32131252224,
+    "total_bytes": 255456428032,
+    "used_bytes": 223325175808
+  },
+  "memory": {
+    "available_bytes": 745721856,
+    "total_bytes": 8215953408
+  },
+  "optional_runtime": {
+    "gpu": {
+      "devices": [],
+      "status": "not_detected"
+    },
+    "torch_installed": true,
+    "torch_runtime_imported": false
+  },
+  "platform": {
+    "machine": "AMD64",
+    "python": "3.13.7",
+    "release": "10",
+    "system": "Windows"
+  },
+  "profiled_at_utc": "2026-12-16T12:56:32.064244+00:00",
+  "training_resource_gate": {
+    "available_memory_gib": 0.695,
+    "minimum_free_memory_gib": 2.0,
+    "passed": false
+  }
+}

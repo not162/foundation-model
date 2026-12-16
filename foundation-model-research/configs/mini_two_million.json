@@ -1,0 +1,30 @@
+{
+  "model_id": "foundation-mini-random-v1",
+  "architecture": "random_decoder_only_gpt2_smaller",
+  "initialization": "random",
+  "pretrained_model_used": false,
+  "vocab_size": 128,
+  "context_length": 256,
+  "layers": 1,
+  "hidden_size": 765,
+  "attention_heads": 15,
+  "head_dim": 51,
+  "intermediate_size": 64,
+  "embedding_dimension": 765,
+  "tie_embeddings": true,
+  "position_encoding": "rope",
+  "normalization": "rmsnorm",
+  "activation": "swiglu",
+  "target_parameter_range": [1800000, 2700000],
+  "precision": "fp32",
+  "api": {
+    "database": "sqlite",
+    "endpoints": [
+      "/health",
+      "/v1/embeddings",
+      "/v1/records",
+      "/v1/records/{record_id}",
+      "/v1/search"
+    ]
+  }
+}

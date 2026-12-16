@@ -1,0 +1,13 @@
+{
+  "target_cpu_cores": 2,
+  "target_ram_gib": 8,
+  "physical_batch_size": 1,
+  "gradient_accumulation": 16,
+  "dataloader_workers": 0,
+  "precision": "fp32",
+  "context_length": 256,
+  "gpu_required": false,
+  "persistent_training_memory_formula": "16P",
+  "ram_headroom_policy": "never consume all memory",
+  "actual_environment_profile": "reports/environment_profile.json"
+}

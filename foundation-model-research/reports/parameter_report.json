@@ -1,0 +1,22 @@
+{
+  "model_id": "foundation-mini-random-v1",
+  "architecture": "random_decoder_only_transformer",
+  "pretrained_model_used": false,
+  "embedding_dimension": 765,
+  "vocab_size": 128,
+  "context_length": 256,
+  "layers": 1,
+  "hidden_size": 765,
+  "attention_heads": 15,
+  "head_dim": 51,
+  "intermediate_size": 64,
+  "tied_embeddings": true,
+  "trainable_parameters": 2587995,
+  "target_parameters": 2000000,
+  "tolerance_percent": 30,
+  "target_range": [1400000, 2600000],
+  "fp32_weights_bytes": 10351980,
+  "fp32_gradients_bytes": 10351980,
+  "adamw_states_bytes": 20703960,
+  "persistent_training_bytes": 41407920
+}
