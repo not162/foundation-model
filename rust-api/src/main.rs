@@ -1,6 +1,6 @@
 use axum::{
     body::Bytes,
-    extract::{Extension, Path, State},
+    extract::{Path, State},
     http::{header, HeaderMap, Method, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -67,7 +67,7 @@ fn redact(text: &str, state: &AppState) -> String {
 }
 
 async fn require_api_key(
-    Extension(state): Extension<Arc<AppState>>,
+    State(state): State<Arc<AppState>>,
     headers: HeaderMap,
     request: axum::extract::Request,
     next: Next,
@@ -337,8 +337,10 @@ async fn main() {
         .route("/v1/records/{record_id}", get(get_record))
         .route("/v1/search", post(search))
         .route("/v1/generate", post(generate))
-        .route_layer(middleware::from_fn(require_api_key))
-        .layer(Extension(state.clone()))
+        .route_layer(middleware::from_fn_with_state(
+            state.clone(),
+            require_api_key,
+        ))
         .with_state(state.clone());
     let public_health = Router::new()
         .route("/health", get(health))
