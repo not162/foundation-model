@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-16T13:10:52.106747+00:00",
+  "phases": {
+    "00_governance": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "01_human_data": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "02_data_processing": {
+      "directory_exists": true,
+      "status": "not_started"
+    },
+    "03_tokenizer": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "04_pretraining": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "05_midtraining": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "06_synthetic_data": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "07_alignment": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "08_sft": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "09_preference_optimization": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "10_reinforcement_learning": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "11_safety": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "12_benchmark": {
+      "directory_exists": true,
+      "status": "implemented"
+    },
+    "13_deployment": {
+      "directory_exists": true,
+      "status": "implemented"
+    }
+  },
+  "tests": {
+    "exit_code": 0,
+    "passed": true,
+    "stderr": "al_parameter_count_is_reported) ... ok\ntest_prompt_masked_loss_can_ignore_all_prompt_tokens (test_model_math.ModelMathTests.test_prompt_masked_loss_can_ignore_all_prompt_tokens) ... ok\ntest_cpu_thread_configuration_is_resource_bounded (test_pretrain_gate.PretrainingGateTests.test_cpu_thread_configuration_is_resource_bounded) ... ok\ntest_startup_gate_reports_missing_data_and_tokenizer (test_pretrain_gate.PretrainingGateTests.test_startup_gate_reports_missing_data_and_tokenizer) ... ok\ntest_clean_text_normalizes_html_controls_and_whitespace (test_process_corpus.CorpusProcessingTests.test_clean_text_normalizes_html_controls_and_whitespace) ... ok\ntest_existing_output_is_never_overwritten (test_process_corpus.CorpusProcessingTests.test_existing_output_is_never_overwritten) ... ok\ntest_language_directory_must_match_document_metadata (test_process_corpus.CorpusProcessingTests.test_language_directory_must_match_document_metadata) ... ok\ntest_license_must_be_human_approved (test_process_corpus.CorpusProcessingTests.test_license_must_be_human_approved) ... ok\ntest_processing_splits_documents_and_removes_exact_duplicates (test_process_corpus.CorpusProcessingTests.test_processing_splits_documents_and_removes_exact_duplicates) ... ok\ntest_rejected_record_is_reported_without_becoming_training_data (test_process_corpus.CorpusProcessingTests.test_rejected_record_is_reported_without_becoming_training_data) ... ok\ntest_split_is_deterministic_for_document_id_and_seed (test_process_corpus.CorpusProcessingTests.test_split_is_deterministic_for_document_id_and_seed) ... ok\ntest_inventory_counts_files_and_bytes (test_profile_environment.EnvironmentProfileTests.test_inventory_counts_files_and_bytes) ... ok\ntest_inventory_reports_missing_language_directories_as_empty (test_profile_environment.EnvironmentProfileTests.test_inventory_reports_missing_language_directories_as_empty) ... ok\ntest_memory_info_returns_positive_available_memory (test_profile_environment.EnvironmentProfileTests.test_memory_info_returns_positive_available_memory) ... ok\ntest_profile_marks_memory_gate_from_available_bytes (test_profile_environment.EnvironmentProfileTests.test_profile_marks_memory_gate_from_available_bytes) ... ok\ntest_api_model_consistency (test_required_acceptance.RequiredAcceptanceTests.test_api_model_consistency) ... ok\ntest_consent_validation (test_required_acceptance.RequiredAcceptanceTests.test_consent_validation) ... ok\ntest_data_provenance (test_required_acceptance.RequiredAcceptanceTests.test_data_provenance) ... ok\ntest_gradient_stability (test_required_acceptance.RequiredAcceptanceTests.test_gradient_stability) ... ok\ntest_inference_validation (test_required_acceptance.RequiredAcceptanceTests.test_inference_validation) ... ok\ntest_memory_constraints (test_required_acceptance.RequiredAcceptanceTests.test_memory_constraints) ... ok\ntest_pretrained_loading_disabled (test_required_acceptance.RequiredAcceptanceTests.test_pretrained_loading_disabled) ... ok\ntest_compose_document_preserves_available_linguistic_fields (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_compose_document_preserves_available_linguistic_fields) ... ok\ntest_csv_is_staged_as_pending_and_not_training_admitted (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_csv_is_staged_as_pending_and_not_training_admitted) ... ok\ntest_existing_output_is_not_overwritten (test_stage_indonesian_csv.IndonesianCsvStagingTests.test_existing_output_is_not_overwritten) ... ok\ntest_existing_output_is_not_overwritten (test_train_tokenizer.IndependentTokenizerTests.test_existing_output_is_not_overwritten) ... ok\ntest_missing_training_split_is_rejected (test_train_tokenizer.IndependentTokenizerTests.test_missing_training_split_is_rejected) ... ok\ntest_trains_exports_and_reloads_from_small_corpus (test_train_tokenizer.IndependentTokenizerTests.test_trains_exports_and_reloads_from_small_corpus) ... ok\n\n----------------------------------------------------------------------\nRan 57 tests in 2.198s\n\nOK\n",
+    "stdout": ""
+  }
+}

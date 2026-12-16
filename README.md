@@ -66,6 +66,20 @@ availability is not permission to train. The mandatory approval metadata
 includes source, exact license, license URL, consent, approval status,
 approved-by identity, approval timestamp, and permitted usage.
 
+## Optional MCP search acquisition
+
+Search is disabled by default. Set `MCP_SEARCH_COMMAND` to an MCP server command
+that exposes a search/query tool, then run:
+
+```powershell
+cd foundation-model-research
+python -m scripts.mcp_search_adapter --query "licensed Indonesian educational text" --limit 10 --output reports/mcp_search.json
+```
+
+MCP search is for data acquisition and source discovery only. It is not used
+by model inference, API responses, or training without source/license
+provenance and approval.
+
 ## Verification
 
 ```powershell
