@@ -66,10 +66,11 @@ fn redact(text: &str, state: &AppState) -> String {
         .into_owned()
 }
 
-async fn require_api_key(request: axum::extract::Request, next: Next) -> Response {
-    let Some(state) = request.extensions().get::<Arc<AppState>>() else {
-        return StatusCode::SERVICE_UNAVAILABLE.into_response();
-    };
+async fn require_api_key(
+    Extension(state): Extension<Arc<AppState>>,
+    request: axum::extract::Request,
+    next: Next,
+) -> Response {
     let Some(required) = &state.api_key else {
         return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
