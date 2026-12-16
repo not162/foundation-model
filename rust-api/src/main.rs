@@ -70,30 +70,30 @@ async fn require_api_key(
     State(state): State<Arc<AppState>>,
     request: axum::extract::Request,
     next: Next,
-) -> Result<Response, StatusCode> {
+) -> Response {
     let Some(required) = &state.api_key else {
-        return Err(StatusCode::SERVICE_UNAVAILABLE);
+        return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
     let supplied = request
         .headers()
         .get("x-api-key")
         .and_then(|value| value.to_str().ok());
     if supplied != Some(required.as_str()) {
-        return Err(StatusCode::UNAUTHORIZED);
+        return StatusCode::UNAUTHORIZED.into_response();
     }
     let now = Instant::now();
     let Ok(mut window) = state.request_window.lock() else {
-        return Err(StatusCode::SERVICE_UNAVAILABLE);
+        return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
     if now.duration_since(window.0).as_secs() >= 60 {
         *window = (now, 0);
     }
     window.1 += 1;
     if window.1 > 120 {
-        return Err(StatusCode::TOO_MANY_REQUESTS);
+        return StatusCode::TOO_MANY_REQUESTS.into_response();
     }
     drop(window);
-    Ok(next.run(request).await)
+    next.run(request).await
 }
 
 async fn health(State(state): State<Arc<AppState>>) -> Response {
